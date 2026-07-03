@@ -1,0 +1,35 @@
+{% extends 'events/layout.html' %}
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center;">
+    <h2>Your Registrations</h2>
+    <a href="{% url 'register_event' %}" class="btn">Add New Registration</a>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Student Name</th>
+            <th>Department</th>
+            <th>Sport Chosen</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for reg in registrations %}
+        <tr>
+            <td>{{ reg.student_name }}</td>
+            <td>{{ reg.department }}</td>
+            <td>{{ reg.get_sport_display }}</td>
+            <td>
+                <a href="{% url 'update_event' reg.id %}" class="btn" style="background-color: #2980b9;">Edit</a>
+                <a href="{% url 'delete_event' reg.id %}" class="btn btn-danger">Cancel</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" style="text-align: center; color: #7f8c8d;">You haven't registered for any events yet.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,1 @@
+#The Sports Day Event Registration System is a web-based application developed using Django, HTML, and CSS. It allows users to create an account, log in securely, and register for sports events. The system also enables authenticated users to perform CRUD (Create, Read, Update, Delete) operations to manage event registrations.#
